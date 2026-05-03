@@ -1,0 +1,314 @@
+[
+  {
+    "type": "run_started",
+    "run_id": "r_001",
+    "query": "Analyse Apple R&D intensity vs large-cap peers (2019–2023)",
+    "timestamp": 1700000000000,
+    "delay": 0
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "coordinator",
+    "thought": "Breaking into: (1) Apple 10-K fetch, (2) peer identification, (3) parallel peer fetches, (4) synthesis.",
+    "timestamp": 1700000001000,
+    "delay": 800
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_001",
+    "label": "Fetch Apple 10-K filings (2019–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": [],
+    "timestamp": 1700000002000,
+    "delay": 600
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_001",
+    "status": "running",
+    "timestamp": 1700000002500,
+    "delay": 300
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_001",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=AAPL, form=10-K, years=2019–2023",
+    "timestamp": 1700000003000,
+    "delay": 400
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_001",
+    "tool": "sec_edgar_search",
+    "output_summary": "5 filings found. Extracting R&D line items...",
+    "timestamp": 1700000005000,
+    "delay": 1800
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_001",
+    "content": "Apple R&D spend: 2019 $16.2B → 2023 $29.9B (+84%)",
+    "is_final": false,
+    "quality_score": null,
+    "timestamp": 1700000007000,
+    "delay": 1500
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_001",
+    "content": "Apple R&D spend: 2019 $16.2B (6.3% of revenue) → 2023 $29.9B (8.0% of revenue). Intensity increased from 6.3% to 8.0%.",
+    "is_final": true,
+    "quality_score": 0.92,
+    "timestamp": 1700000009000,
+    "delay": 1400
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_001",
+    "status": "complete",
+    "timestamp": 1700000009100,
+    "delay": 100
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "coordinator",
+    "thought": "Apple data complete. Now identifying peer companies for comparison.",
+    "timestamp": 1700000010000,
+    "delay": 700
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_002",
+    "label": "Fetch Microsoft 10-K filings (2019–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_fetch_group",
+    "depends_on": [],
+    "timestamp": 1700000011000,
+    "delay": 800
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_003",
+    "label": "Fetch Alphabet 10-K filings (2019–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_fetch_group",
+    "depends_on": [],
+    "timestamp": 1700000011050,
+    "delay": 50
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_004",
+    "label": "Fetch Meta 10-K filings (2019–2023)",
+    "agent": "filing_fetcher",
+    "spawned_by": "coordinator",
+    "parallel_group": "peer_fetch_group",
+    "depends_on": [],
+    "timestamp": 1700000011100,
+    "delay": 50
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_002",
+    "status": "running",
+    "timestamp": 1700000011500,
+    "delay": 300
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_003",
+    "status": "running",
+    "timestamp": 1700000011550,
+    "delay": 50
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_004",
+    "status": "running",
+    "timestamp": 1700000011600,
+    "delay": 50
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_002",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=MSFT, form=10-K, years=2019–2023",
+    "timestamp": 1700000012000,
+    "delay": 350
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_003",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=GOOGL, form=10-K, years=2019–2023",
+    "timestamp": 1700000012200,
+    "delay": 200
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_004",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=META, form=10-K, years=2019–2023",
+    "timestamp": 1700000012400,
+    "delay": 200
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_003",
+    "tool": "sec_edgar_search",
+    "output_summary": "5 filings found. Extracting R&D line items...",
+    "timestamp": 1700000014000,
+    "delay": 1400
+  },
+  {
+    "type": "tool_result",
+    "task_id": "t_002",
+    "tool": "sec_edgar_search",
+    "output_summary": "5 filings found. Extracting R&D line items...",
+    "timestamp": 1700000014200,
+    "delay": 200
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_004",
+    "status": "failed",
+    "error": "SEC EDGAR rate limit exceeded. Retrying in 3s.",
+    "timestamp": 1700000014500,
+    "delay": 300
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_003",
+    "content": "Alphabet R&D: 2019 $26.0B (15.1% of revenue) → 2023 $45.4B (14.9% of revenue)",
+    "is_final": true,
+    "quality_score": 0.89,
+    "timestamp": 1700000016000,
+    "delay": 1200
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_003",
+    "status": "complete",
+    "timestamp": 1700000016100,
+    "delay": 100
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_002",
+    "content": "Microsoft R&D: 2019 $16.9B (13.1% of revenue) → 2023 $27.2B (12.9% of revenue)",
+    "is_final": true,
+    "quality_score": 0.91,
+    "timestamp": 1700000016500,
+    "delay": 300
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_002",
+    "status": "complete",
+    "timestamp": 1700000016600,
+    "delay": 100
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_004",
+    "status": "running",
+    "timestamp": 1700000017500,
+    "delay": 800
+  },
+  {
+    "type": "tool_call",
+    "task_id": "t_004",
+    "tool": "sec_edgar_search",
+    "input_summary": "ticker=META, form=10-K, years=2019–2023",
+    "timestamp": 1700000017800,
+    "delay": 300
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "coordinator",
+    "thought": "Two peer fetches complete with high quality scores. Meta fetch retrying but sufficient data available to proceed.",
+    "timestamp": 1700000018000,
+    "delay": 200
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_004",
+    "status": "cancelled",
+    "reason": "sufficient_data",
+    "message": "3 of 4 peer companies fetched. Coordinator proceeding with available data.",
+    "timestamp": 1700000018500,
+    "delay": 500
+  },
+  {
+    "type": "task_spawned",
+    "task_id": "t_005",
+    "label": "Synthesize R&D intensity comparison",
+    "agent": "synthesis_agent",
+    "spawned_by": "coordinator",
+    "parallel_group": null,
+    "depends_on": ["t_001", "t_002", "t_003"],
+    "timestamp": 1700000019000,
+    "delay": 500
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_005",
+    "status": "running",
+    "timestamp": 1700000019200,
+    "delay": 200
+  },
+  {
+    "type": "agent_thought",
+    "task_id": "t_005",
+    "thought": "Synthesizing findings: comparing absolute R&D spend growth vs R&D intensity trends across Apple, Microsoft, and Alphabet.",
+    "timestamp": 1700000019500,
+    "delay": 300
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_005",
+    "content": "Apple shows strongest absolute growth (+84%) but started from lower base...",
+    "is_final": false,
+    "quality_score": null,
+    "timestamp": 1700000020500,
+    "delay": 900
+  },
+  {
+    "type": "partial_output",
+    "task_id": "t_005",
+    "content": "Apple's R&D intensity has grown from 6.3% to 8.0% of revenue (2019–2023), representing an 84% increase in absolute dollars from $16.2B to $29.9B. This outpaces Microsoft (13.1%→12.9%, $16.9B→$27.2B) and Alphabet (15.1%→14.9%, $26.0B→$45.4B) in absolute growth rate, but Apple still maintains lower R&D intensity as a percentage of revenue. While Apple is closing the gap, both Microsoft and Alphabet continue to invest more heavily relative to their revenue base. The trend suggests Apple is strategically increasing R&D investment faster than revenue growth, likely driven by initiatives in AI, AR/VR, and autonomous systems.",
+    "is_final": true,
+    "quality_score": 0.95,
+    "timestamp": 1700000021200,
+    "delay": 700
+  },
+  {
+    "type": "task_update",
+    "task_id": "t_005",
+    "status": "complete",
+    "timestamp": 1700000021300,
+    "delay": 100
+  },
+  {
+    "type": "run_complete",
+    "run_id": "r_001",
+    "status": "complete",
+    "duration_ms": 21300,
+    "task_count": 5,
+    "output": {
+      "summary": "Apple's R&D intensity has grown from 6.3% to 8.0% of revenue (2019–2023), representing an 84% increase in absolute dollars from $16.2B to $29.9B. This outpaces Microsoft (13.1%→12.9%, $16.9B→$27.2B) and Alphabet (15.1%→14.9%, $26.0B→$45.4B) in absolute growth rate, but Apple still maintains lower R&D intensity as a percentage of revenue. While Apple is closing the gap, both Microsoft and Alphabet continue to invest more heavily relative to their revenue base. The trend suggests Apple is strategically increasing R&D investment faster than revenue growth, likely driven by initiatives in AI, AR/VR, and autonomous systems.",
+      "citations": [
+        { "ref_id": "c1", "title": "Apple 10-K 2023", "source": "SEC EDGAR", "page": 48 },
+        { "ref_id": "c2", "title": "Microsoft 10-K 2023", "source": "SEC EDGAR", "page": 51 },
+        { "ref_id": "c3", "title": "Alphabet 10-K 2023", "source": "SEC EDGAR", "page": 34 }
+      ]
+    },
+    "timestamp": 1700000021400,
+    "delay": 100
+  }
+]
